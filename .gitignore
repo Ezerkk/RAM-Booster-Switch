@@ -1,0 +1,9 @@
+# Temporary / OS files
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Local release zips / original backup
+40MB Booster.zip
+*.zip
