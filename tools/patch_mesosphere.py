@@ -4,7 +4,7 @@ RAM Booster - Mesosphere Patcher Tool
 Author: Ezerkk
 
 Extracts the official `mesosphere.bin` from an Atmosphere `package3` binary
-and generates patched kernel variants (Safe +1.85MB, 40MB, 50MB, 60MB, 64MB)
+and generates patched kernel variants (40MB, 50MB, 60MB, 64MB — all +1.85MB)
 for use with Hekate (`kernel=atmosphere/mesosphere_*.bin`) and Ultrahand Overlay.
 
 Usage:
@@ -106,12 +106,6 @@ def patch_mesosphere_112_style(stock: bytes, version_label: str, out_dir: Path) 
     bhi_off = ret40_off - 0x38
 
     out_dir.mkdir(parents=True, exist_ok=True)
-
-    # Safe variant: only applies Craftyawesome +1.85MB (keeps stock 40MB + working browser on HOS 23.x)
-    safe_buf = bytearray(stock)
-    patch_u32(safe_buf, min_sys_add_off, 0x91480020, 0x9140F820)
-    (out_dir / f"mesosphere_safe_{version_label}.bin").write_bytes(safe_buf)
-    print(f"[OK] mesosphere_safe_{version_label}.bin (stock applet + 1.85MB)")
 
     # Boosted variants: 40MB, 50MB, 60MB, 64MB (+1.85MB each)
     for mb in (40, 50, 60, 64):

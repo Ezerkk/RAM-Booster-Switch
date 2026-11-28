@@ -1,19 +1,18 @@
 # RAM Booster — Nintendo Switch (Ultrahand Package)
 
 **Criador:** [Ezerkk](https://github.com/Ezerkk)  
-**Versão:** `2.0.0`  
+**Versão:** `2.0.1`  
 **Compatibilidade:** Atmosphère **1.9.x – 1.12.2** (Horizon OS **20.0.0 – 23.5.0**) + **Ultrahand Overlay v2.2.1+** + **Hekate (`pkg3` / `fss0`)**
 
 Um pacote `.package` para o **Ultrahand Overlay** focado em liberar mais memória RAM do sistema (`System Pool`) no Nintendo Switch desbloqueado para rodar **sysmodules** (SaltyNX, sys-clk, MissionControl, Ultrahand, emuiibo, sys-patch, etc.) e **mods pesados de LayeredFS** (como *Tears of the Kingdom / TKMM*, *Super Smash Bros. Ultimate*, *Pokémon*, etc.) sem crashes por falta de memória (`Data abort 0x101` / `Out of Memory`).
 
 ---
 
-## Novidades da v2.0.0
+## Novidades da v2.0.1
 
 - **Suporte total ao Atmosphère 1.12.x (`1.12.0` / `1.12.1` / `1.12.2` — HOS até `23.5.0`)**, com kernels `mesosphere` gerados diretamente a partir do `package3` oficial do Atmosphère `1.12.2` (compatível com espaço de endereçamento de 42 bits, ShadowStack e CTR-DRBG).
-- **Novos perfis acima de 40 MB:** agora com opções de **50 MB (`51.85 MB`)**, **60 MB (`61.85 MB`)** e **64 MB Extremo (`65.85 MB`)**, todos combinados com o patch de **+1.85 MB** no `NonSecureSystemPool`!
-- **Modo Seguro (`41.85 MB` na HOS 23.x):** mantém o navegador web / eShop 100% funcionais enquanto soma **+1.85 MB** aos 40 MB nativos do Atmosphère 1.12.1+.
-- **Retrocompatibilidade completa:** inclui os 5 perfis (`Seguro`, `40 MB`, `50 MB`, `60 MB`, `64 MB`) também para Atmosphère **1.9**, **1.10** e **1.11**.
+- **4 perfis testados e funcionais:** **40 MB (`41.85 MB`)**, **50 MB (`51.85 MB`)**, **60 MB (`61.85 MB`)** e **64 MB Extremo (`65.85 MB`)**, todos combinados com o patch de **+1.85 MB** no `NonSecureSystemPool`!
+- **Retrocompatibilidade completa:** inclui os 4 perfis (`40 MB`, `50 MB`, `60 MB`, `64 MB`) também para Atmosphère **1.9**, **1.10** e **1.11**.
 - **Suporte a múltiplos arquivos INI do Hekate:** escolha entre `/bootloader/hekate_ipl.ini` (padrão) ou qualquer `/bootloader/ini/*.ini` na aba **Avançado**.
 - **Proteção contra versão incompatível:** verifica se existe o binário correspondente à versão instalada do Atmosphère antes de modificar o `hekate_ipl.ini`, evitando tela preta após futuras atualizações do CFW.
 - **Script automatizado incluso (`tools/patch_mesosphere.py`)** para gerar novos binários facilmente quando futuras versões do Atmosphère forem lançadas.
@@ -24,8 +23,7 @@ Um pacote `.package` para o **Ultrahand Overlay** focado em liberar mais memóri
 
 | Perfil | RAM Extra (Applet Pool) | Bônus Sistema | Total Liberado | Navegador / eShop | Recomendação |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Seguro** | Padrão AMS (`40 MB` na HOS 23.x) | `+1.85 MB` | **41.85 MB** *(HOS 23.x)* | **100% Funcional** | Uso diário sem compromissos |
-| **40 MB** | `40 MB` (forçado HOS 20–23.5) | `+1.85 MB` | **41.85 MB** | OK na HOS 23.x / Afetado na 20–22 | Usuários em HOS 20.x–22.x |
+| **40 MB** | `40 MB` (forçado HOS 20–23.5) | `+1.85 MB` | **41.85 MB** | OK na HOS 23.x / Afetado na 20–22 | Uso diário / equilíbrio |
 | **50 MB** | `50 MB` | `+1.85 MB` | **51.85 MB** | Pode falhar em páginas pesadas | **Recomendado** para mods pesados + sysmodules |
 | **60 MB** | `60 MB` | `+1.85 MB` | **61.85 MB** | Provavelmente indisponível | Modpacks muito pesados (TOTK, Smash, etc.) |
 | **64 MB Extremo** | `64 MB` | `+1.85 MB` | **65.85 MB** | Indisponível | Máximo experimental (exige segurar `A`) |
@@ -46,7 +44,7 @@ Um pacote `.package` para o **Ultrahand Overlay** focado em liberar mais memóri
 
 ## Instalação
 
-1. Baixe o arquivo `RAM_Booster_Ezerkk_v2.0.0.zip` na aba **Releases**.
+1. Baixe o arquivo `RAM_Booster_Ezerkk_v2.0.1.zip` na aba **Releases**.
 2. Extraia a pasta `RAM Booster` para o cartão SD em:
    ```text
    sdmc:/switch/.packages/RAM Booster/
